@@ -13,7 +13,8 @@ A local, encrypted password manager for Windows.
 
 - Default file: `%APPDATA%\Password Vault\passwords.vault` (not synced by OneDrive).
 - The previous version is kept beside it as `passwords.vault.bak`.
-- There is no way to recover a forgotten master password.
+
+
 
 ## Moving to another computer
 
