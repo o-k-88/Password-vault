@@ -12,7 +12,7 @@
     "test": "node --test \"test/*.test.ts\"",
     "build": "npm run typecheck && vite build && esbuild src/main/main.ts src/main/preload.ts --bundle --platform=node --format=cjs --external:electron --outdir=dist --out-extension:.js=.cjs",
     "start": "npm run build && electron .",
-    "package": "npm run build && electron-builder --win portable"
+    "package": "npm run build && electron-builder --win"
   },
   "build": {
     "appId": "local.password-vault",
@@ -24,7 +24,7 @@
       "output": "release"
     },
     "win": {
-      "target": "portable"
+      "target": ["portable", "nsis"]
     }
   },
   "dependencies": {
