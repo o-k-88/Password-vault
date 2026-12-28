@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { EntrySummary } from '../shared/types.ts';
 
 interface Props {
@@ -12,14 +12,21 @@ interface Props {
 }
 
 export function FolderTree({ folders, entries, searching, selectedFolder, selectedEntry, onFolder, onEntry }: Props) {
-  const [closed, setClosed] = useState<ReadonlySet<string>>(new Set());
+  const [opened, setOpened] = useState<ReadonlySet<string>>(new Set());
+
+  // A new or renamed subfolder gets selected, so open its parents to keep it visible.
+  useEffect(() => {
+    const parents = selectedFolder.split('/').slice(0, -1);
+    if (!parents.length) return;
+    setOpened((prev) => new Set([...prev, ...parents.map((_, i) => parents.slice(0, i + 1).join('/'))]));
+  }, [selectedFolder]);
 
   function toggle(path: string) {
     // Clicking selects a folder; clicking the selected one again clears the selection too.
-    const next = new Set(closed);
+    const next = new Set(opened);
     if (!next.delete(path)) next.add(path);
-    setClosed(next);
-    onFolder(next.has(path) && path === selectedFolder ? '' : path);
+    setOpened(next);
+    onFolder(!next.has(path) && path === selectedFolder ? '' : path);
   }
 
   function level(parent: string) {
@@ -29,7 +36,7 @@ export function FolderTree({ folders, entries, searching, selectedFolder, select
         {children.map((path) => {
           // While searching, show only folders that lead to a match, all open.
           if (searching && !entries.some((e) => e.folder === path || e.folder.startsWith(`${path}/`))) return null;
-          const open = searching || !closed.has(path);
+          const open = searching || opened.has(path);
           return (
             <li key={path}>
               <button
