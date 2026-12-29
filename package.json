@@ -1,7 +1,7 @@
 {
   "name": "password-vault",
   "productName": "Password Vault",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Local, encrypted password manager",
   "author": "Password Vault",
   "private": true,
@@ -24,7 +24,10 @@
       "output": "release"
     },
     "win": {
-      "target": ["portable", "nsis"]
+      "target": [
+        "portable",
+        "nsis"
+      ]
     }
   },
   "dependencies": {

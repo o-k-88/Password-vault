@@ -4,8 +4,8 @@ A local, encrypted password manager for Windows.
 
 ## Run
 
-- Packaged app: `release\Password Vault 1.0.0.exe`
-- Installer: `release\Password Vault Setup 1.0.0.exe`
+- Packaged app: `release\Password Vault 1.0.1.exe`
+- Installer: `release\Password Vault Setup 1.0.1.exe`
 - From source: `npm install`, then `npm start`
 - Tests: `npm test`
 - Rebuild both: `npm run package`

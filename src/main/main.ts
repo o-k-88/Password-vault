@@ -144,7 +144,7 @@ function createWindow(): void {
     height: 720,
     minWidth: 640,
     minHeight: 480,
-    title: 'Password Vault',
+    title: `Password Vault ${app.getVersion()}`,
     webPreferences: {
       preload: join(__dirname, 'preload.cjs'),
       contextIsolation: true,
@@ -170,6 +170,8 @@ function createWindow(): void {
   window.on('closed', () => {
     window = null;
   });
+  // Keep the version in the title bar instead of the page's own title.
+  window.on('page-title-updated', (event) => event.preventDefault());
   void window.loadFile(join(__dirname, 'renderer', 'index.html'));
 }
 
